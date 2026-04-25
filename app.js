@@ -1,23 +1,10 @@
-/* =========================================================================
- * app.js — Hóa 8 HK2 quiz.
- * Renders home/exam/result, instant feedback, scoring, retry, review.
- * Plus: auto-wraps Vietnamese chemistry terms (from window.GLOSSARY) with
- * a hover/tap tooltip showing the English translation.
- * ========================================================================= */
-
+/* app.js — Hóa 8 HK2 quiz: home/exam/result + glossary tooltips. */
 (function () {
   "use strict";
 
-  /* ============================== STATE ============================== */
   var state = {
-    examId: null,
-    exam: null,
-    answers: [],
-    locked:  [],
-    startTs: 0,
-    elapsedMs: 0,
-    timerId: null,
-    finished: false
+    examId: null, exam: null, answers: [], locked: [],
+    startTs: 0, elapsedMs: 0, timerId: null, finished: false
   };
 
   function $(s, r)  { return (r || document).querySelector(s); }
@@ -33,123 +20,93 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* ===================== TERM-WRAP (glossary tooltip) ===================== */
-  /**
-   * Build a single combined regex from the glossary, sorted by descending
-   * length so longer phrases match before shorter ones.
-   * We escape regex metacharacters and use lookarounds to avoid mid-word
-   * matches. Vietnamese uses Latin letters w/ diacritics — we treat those
-   * as letters via Unicode property escapes (supported in modern browsers).
-   */
+  /* ----- Term matcher / glossary ----- */
   var TERM_REGEX = null;
-  var TERM_MAP   = null;   // lower-case term → English
+  var TERM_MAP   = null;
 
-  function escapeRegex(s) {
-    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function escapeHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
   function buildTermMatcher() {
     if (!window.GLOSSARY || !window.GLOSSARY.length) return;
-    var entries = window.GLOSSARY.slice().sort(function (a, b) {
-      return b[0].length - a[0].length;
+    // Deduplicate by Vietnamese key (keep first occurrence — preserves intent)
+    var seen = {};
+    var unique = [];
+    window.GLOSSARY.forEach(function (e) {
+      var k = e[0].toLowerCase();
+      if (!seen[k]) { seen[k] = true; unique.push(e); }
     });
+    var entries = unique.sort(function (a, b) { return b[0].length - a[0].length; });
     TERM_MAP = {};
     var parts = [];
     entries.forEach(function (e) {
       var vi = e[0];
-      TERM_MAP[vi.toLowerCase()] = e[1];
+      TERM_MAP[vi.toLowerCase()] = { en: e[1], type: e[2] || "term" };
       parts.push(escapeRegex(vi));
     });
-    // Lookarounds: don't match if surrounded by Latin/Vietnamese letters or digits.
-    // Using \p{L} (any letter) requires modern browsers; fallback to \w if not.
     var pattern;
     try {
       pattern = "(?<![\\p{L}\\p{N}])(" + parts.join("|") + ")(?![\\p{L}\\p{N}])";
       TERM_REGEX = new RegExp(pattern, "giu");
     } catch (e) {
-      // Fallback for older engines
       pattern = "(^|[^\\w])(" + parts.join("|") + ")(?![\\w])";
       TERM_REGEX = new RegExp(pattern, "gi");
     }
   }
 
-  function escapeHtml(s) {
-    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  /**
-   * Take a string of plain text and return HTML where any glossary term
-   * is wrapped in <span class="term" data-en="..." data-vi="...">.
-   */
   function wrapTerms(text) {
     if (!text) return "";
     if (!TERM_REGEX) return escapeHtml(text);
-
-    // Reset regex lastIndex (since we use global flag).
     TERM_REGEX.lastIndex = 0;
-    var out = "";
-    var lastIdx = 0;
-    var m;
+    var out = "", lastIdx = 0, m;
     while ((m = TERM_REGEX.exec(text)) !== null) {
-      // m[0] is full match; for fallback regex, the captured group is m[2]
       var matched = m[1] !== undefined && TERM_MAP[m[1].toLowerCase()] ? m[1]
                   : (m[2] !== undefined ? m[2] : m[0]);
       var prefix = m[1] && !TERM_MAP[m[1].toLowerCase()] ? m[1] : "";
       var matchStart = m.index + (prefix ? prefix.length : 0);
-      var en = TERM_MAP[matched.toLowerCase()];
-      if (!en) continue;
-
+      var entry = TERM_MAP[matched.toLowerCase()];
+      if (!entry) continue;
       out += escapeHtml(text.slice(lastIdx, matchStart));
       if (prefix) out += escapeHtml(prefix);
-      out +=
-        '<span class="term" tabindex="0" data-en="' + escapeHtml(en) +
-        '" data-vi="' + escapeHtml(matched) + '">' +
-        escapeHtml(matched) + '</span>';
+      var cls = "term" + (entry.type === "common" ? " term-common" : "");
+      out += '<span class="' + cls + '" tabindex="0" data-en="' + escapeHtml(entry.en) +
+             '" data-vi="' + escapeHtml(matched) + '">' + escapeHtml(matched) + '</span>';
       lastIdx = matchStart + matched.length;
-
-      // Avoid infinite loop on zero-width matches
       if (m.index === TERM_REGEX.lastIndex) TERM_REGEX.lastIndex++;
     }
     out += escapeHtml(text.slice(lastIdx));
     return out;
   }
 
-  /* ----------------------- Tooltip (hover / tap) ----------------------- */
-  var tooltipEl = null;
-  var hideTimer = null;
-
+  /* ----- Tooltip element ----- */
+  var tooltipEl = null, hideTimer = null;
   function getTooltip() {
     if (!tooltipEl) tooltipEl = document.getElementById("term-tooltip");
     return tooltipEl;
   }
-
   function positionTooltip(target) {
     var tip = getTooltip();
     var r = target.getBoundingClientRect();
     var tipR = tip.getBoundingClientRect();
     var pad = 8;
-
-    var top = r.bottom + 8;     // default: below
-    var below = false;
+    var top = r.bottom + 8, below = false;
     if (top + tipR.height + pad > window.innerHeight) {
-      top = r.top - tipR.height - 8;  // flip above
-      below = true;
+      top = r.top - tipR.height - 8; below = true;
     }
     var left = r.left + r.width / 2 - tipR.width / 2;
     left = Math.max(pad, Math.min(left, window.innerWidth - tipR.width - pad));
-
     tip.style.left = left + "px";
-    tip.style.top  = top + "px";
+    tip.style.top = top + "px";
     tip.classList.toggle("below", below);
   }
-
   function showTip(target) {
     var tip = getTooltip();
     var en = target.getAttribute("data-en");
     var vi = target.getAttribute("data-vi");
-    tip.innerHTML =
-      '<div class="term-tooltip-en">' + escapeHtml(en) + '</div>' +
-      '<div class="term-tooltip-vi">' + escapeHtml(vi) + '</div>';
+    tip.innerHTML = '<div class="term-tooltip-en">' + escapeHtml(en) + '</div>' +
+                    '<div class="term-tooltip-vi">' + escapeHtml(vi) + '</div>';
     tip.classList.add("show");
     tip.setAttribute("aria-hidden", "false");
     positionTooltip(target);
@@ -161,48 +118,41 @@
     tip.classList.remove("show");
     tip.setAttribute("aria-hidden", "true");
     if (target) target.classList.remove("active");
-    document.querySelectorAll(".term.active").forEach(function (el) { el.classList.remove("active"); });
+    document.querySelectorAll(".term.active, .term-common.active").forEach(function (el) {
+      el.classList.remove("active");
+    });
   }
-
   function bindTermTooltips(root) {
-    var terms = $$(".term", root);
+    var terms = $$(".term, .term-common", root);
     terms.forEach(function (el) {
       el.addEventListener("mouseenter", function () { showTip(el); });
       el.addEventListener("mouseleave", function () {
         hideTimer = setTimeout(function () { hideTip(el); }, 100);
       });
-      el.addEventListener("focus",     function () { showTip(el); });
-      el.addEventListener("blur",      function () { hideTip(el); });
-      // Tap on touch devices
+      el.addEventListener("focus", function () { showTip(el); });
+      el.addEventListener("blur",  function () { hideTip(el); });
       el.addEventListener("click", function (ev) {
         ev.stopPropagation();
-        if (el.classList.contains("active")) hideTip(el);
-        else showTip(el);
+        if (el.classList.contains("active")) hideTip(el); else showTip(el);
       });
     });
   }
-
-  // Tap outside dismisses the tooltip on mobile.
   document.addEventListener("click", function (e) {
-    if (!e.target.closest || !e.target.closest(".term")) hideTip();
+    if (!e.target.closest || !e.target.closest(".term, .term-common")) hideTip();
   });
-  // Reposition on scroll/resize while visible.
   ["scroll", "resize"].forEach(function (ev) {
     window.addEventListener(ev, function () {
-      var active = document.querySelector(".term.active");
+      var active = document.querySelector(".term.active, .term-common.active");
       if (active) positionTooltip(active);
     }, { passive: true });
   });
 
-  /**
-   * Render one piece of text into a target element using term-wrapping.
-   */
   function setRichText(el, text) {
     el.innerHTML = wrapTerms(text);
     bindTermTooltips(el);
   }
 
-  /* ============================== HOME ============================== */
+  /* ----- HOME ----- */
   function renderHome() {
     var grid = $("#exam-grid");
     grid.innerHTML = "";
@@ -223,7 +173,6 @@
         '<span class="exam-card-cta">Bắt đầu →</span>';
       $(".exam-card-title", card).textContent  = ex.title;
       $(".exam-card-topics", card).textContent = ex.topics;
-
       card.addEventListener("click", function () { startExam(ex.id); });
       card.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startExam(ex.id); }
@@ -232,93 +181,70 @@
     });
   }
 
-  /* ============================== EXAM ============================== */
+  /* ----- EXAM ----- */
   function startExam(id) {
     var ex = (window.EXAMS || []).filter(function (e) { return e.id === id; })[0];
     if (!ex) return;
-    state.examId = id;
-    state.exam = ex;
+    state.examId = id; state.exam = ex;
     state.answers = ex.questions.map(function () { return -1; });
     state.locked  = ex.questions.map(function () { return false; });
-    state.startTs = Date.now();
-    state.elapsedMs = 0;
-    state.finished = false;
-
+    state.startTs = Date.now(); state.elapsedMs = 0; state.finished = false;
     $("#exam-title").textContent  = ex.title;
     $("#exam-topics").textContent = ex.topics;
-
-    renderQuestions();
-    updateStats();
-    startTimer();
+    renderQuestions(); updateStats(); startTimer();
     showScreen("screen-exam");
   }
 
   function renderQuestions() {
-    var ex = state.exam;
-    var box = $("#questions");
+    var ex = state.exam, box = $("#questions");
     box.innerHTML = "";
     ex.questions.forEach(function (q, qi) {
       var qEl = document.createElement("div");
       qEl.className = "question";
       qEl.setAttribute("data-qi", qi);
-
-      var letters = ["A", "B", "C", "D", "E", "F"];
+      var letters = ["A", "B", "C", "D"];
       var optionsHtml = q.options.map(function (op, oi) {
-        return '' +
-          '<div class="option" data-oi="' + oi + '">' +
-            '<span class="option-letter">' + letters[oi] + '</span>' +
-            '<span class="option-text"></span>' +
-          '</div>';
+        return '<div class="option" data-oi="' + oi + '">' +
+               '<span class="option-letter">' + letters[oi] + '</span>' +
+               '<span class="option-text"></span></div>';
       }).join("");
-
       qEl.innerHTML =
-        '<div class="q-header">' +
-          '<span class="q-num">' + (qi + 1) + '</span>' +
-          '<span class="q-text"></span>' +
-        '</div>' +
+        '<div class="q-header"><span class="q-num">' + (qi + 1) + '</span>' +
+        '<span class="q-text"></span></div>' +
         '<div class="options">' + optionsHtml + '</div>' +
         '<div class="feedback"><div class="feedback-title"></div><div class="feedback-body"></div></div>';
-
-      // Render question text and option text with term wrapping.
       setRichText($(".q-text", qEl), q.q);
       $$(".option", qEl).forEach(function (optEl, oi) {
         setRichText($(".option-text", optEl), q.options[oi]);
         optEl.addEventListener("click", function (e) {
-          // Don't trigger answer when user taps a term inside the option.
-          if (e.target.closest(".term")) return;
+          if (e.target.closest(".term, .term-common")) return;
           onAnswer(qi, oi);
         });
       });
-
       box.appendChild(qEl);
     });
   }
 
   function onAnswer(qi, oi) {
     if (state.locked[qi] || state.finished) return;
-    state.answers[qi] = oi;
-    state.locked[qi]  = true;
-
+    state.answers[qi] = oi; state.locked[qi] = true;
     var q = state.exam.questions[qi];
     var qEl = $('.question[data-qi="' + qi + '"]');
     var opts = $$(".option", qEl);
-
     opts.forEach(function (optEl, k) {
       optEl.classList.add("locked");
       if (k === q.correct) optEl.classList.add("correct");
       else if (k === oi)   optEl.classList.add("wrong");
     });
-
     var fb = $(".feedback", qEl);
     var isCorrect = oi === q.correct;
     fb.classList.add("show");
     fb.classList.toggle("correct", isCorrect);
     fb.classList.toggle("wrong", !isCorrect);
     var head = isCorrect ? "✓ Chính xác!" : "✗ Chưa đúng.";
-    if (!isCorrect) head += " Đáp án đúng: " + ["A", "B", "C", "D"][q.correct] + ".";
+    if (!isCorrect) head += " Đáp án đúng: " + ["A","B","C","D"][q.correct] + ".";
     $(".feedback-title", qEl).textContent = head;
     setRichText($(".feedback-body", qEl), q.explanation);
-
     updateStats();
   }
 
@@ -331,15 +257,12 @@
     });
     return { correct: c, wrong: w, skipped: s, total: state.exam.questions.length };
   }
-
   function updateStats() {
-    var sc = score();
-    var answered = sc.correct + sc.wrong;
+    var sc = score(), answered = sc.correct + sc.wrong;
     $("#exam-progress").textContent = answered + "/" + sc.total;
-    $("#exam-score").textContent    = sc.correct;
+    $("#exam-score").textContent = sc.correct;
     $("#progress-fill").style.width = (answered / sc.total * 100) + "%";
   }
-
   function startTimer() {
     if (state.timerId) clearInterval(state.timerId);
     state.timerId = setInterval(function () {
@@ -352,24 +275,18 @@
     if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
     state.elapsedMs = Date.now() - state.startTs;
   }
-
   function finishExam(force) {
     var sc = score();
     if (!force && sc.skipped > 0) {
       if (!confirm("Bạn chưa trả lời " + sc.skipped + " câu. Vẫn nộp bài?")) return;
     }
-    state.finished = true;
-    stopTimer();
-    renderResult();
-    showScreen("screen-result");
+    state.finished = true; stopTimer();
+    renderResult(); showScreen("screen-result");
   }
 
-  /* ============================== RESULT ============================== */
   function renderResult() {
-    var ex = state.exam;
-    var sc = score();
+    var ex = state.exam, sc = score();
     var pct = Math.round(sc.correct / sc.total * 100);
-
     $("#result-title").textContent    = ex.title;
     $("#result-percent").textContent  = pct + "%";
     $("#result-fraction").textContent = sc.correct + " / " + sc.total;
@@ -377,14 +294,12 @@
     $("#stat-wrong").textContent   = sc.wrong;
     $("#stat-skipped").textContent = sc.skipped;
     $("#stat-time").textContent    = fmtTime(state.elapsedMs);
-
-    var feedback;
-    if (pct >= 90)      feedback = "Xuất sắc! Bạn nắm rất chắc kiến thức Hóa.";
-    else if (pct >= 75) feedback = "Rất tốt — chỉ cần ôn lại vài chỗ là hoàn hảo.";
-    else if (pct >= 50) feedback = "Khá ổn. Hãy xem lại các câu sai để củng cố.";
-    else                feedback = "Cần ôn tập thêm. Đừng nản — hãy làm lại nhé!";
-    $("#result-feedback").textContent = feedback;
-
+    var fb;
+    if (pct >= 90)      fb = "Xuất sắc! Bạn nắm rất chắc kiến thức Hóa.";
+    else if (pct >= 75) fb = "Rất tốt — chỉ cần ôn lại vài chỗ là hoàn hảo.";
+    else if (pct >= 50) fb = "Khá ổn. Hãy xem lại các câu sai để củng cố.";
+    else                fb = "Cần ôn tập thêm. Đừng nản — hãy làm lại nhé!";
+    $("#result-feedback").textContent = fb;
     var fg = $("#rc-fg");
     var circ = 2 * Math.PI * 52;
     fg.setAttribute("stroke-dasharray",  circ.toFixed(2));
@@ -397,7 +312,6 @@
     });
   }
 
-  /* ============================== NAV ============================== */
   function goHome(forceConfirm) {
     if (forceConfirm && state.exam && !state.finished) {
       var sc = score();
@@ -409,17 +323,15 @@
     showScreen("screen-home");
   }
 
-  /* ============================== INIT ============================== */
   function init() {
     buildTermMatcher();
     renderHome();
-    bindTermTooltips(document); // for the demo term in the hint bar
+    bindTermTooltips(document);
     $("#btn-back").addEventListener("click",   function () { goHome(true); });
     $("#btn-finish").addEventListener("click", function () { finishExam(false); });
     $("#btn-retry").addEventListener("click",  function () { startExam(state.examId); });
     $("#btn-review").addEventListener("click", function () {
-      state.finished = true;
-      showScreen("screen-exam");
+      state.finished = true; showScreen("screen-exam");
     });
     $("#btn-home").addEventListener("click",   function () { goHome(false); });
   }

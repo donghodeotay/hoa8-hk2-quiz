@@ -372,14 +372,25 @@ a { color: var(--primary); }
 .feedback-body  { color: var(--text); }
 
 /* ============================ TERM TOOLTIP ============================ */
-/* Inline term marker — dotted underline so users know they can interact */
+/* Two visual tiers:
+ *   .term         — chemistry terms: visible dotted underline.
+ *   .term-common  — common Vietnamese words: no underline by default,
+ *                    only highlight on hover. Keeps the page calm.
+ */
 .term {
-  border-bottom: 1px dotted currentColor;
+  border-bottom: 1px dotted var(--accent);
   cursor: help;
   position: relative;
-  /* keep text-decoration off; allow line-break inside terms */
 }
-.term:hover, .term:focus, .term.active {
+.term-common {
+  border-bottom: 0;       /* hide the dotted line for common words */
+  cursor: help;
+}
+.term-common:hover, .term-common:focus, .term-common.active {
+  border-bottom: 1px dotted var(--text-soft);
+}
+.term:hover, .term:focus, .term.active,
+.term-common:hover, .term-common:focus, .term-common.active {
   color: var(--primary-dark);
   background: var(--primary-soft);
   border-radius: 3px;
