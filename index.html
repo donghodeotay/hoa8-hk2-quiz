@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hóa học lớp 8 — Học kỳ 2 — Đề thi trắc nghiệm tương tác. Tổng hợp chương trình mới (KHTN 8) và chương trình cũ (Hóa 8). Có hỗ trợ tra cứu thuật ngữ tiếng Anh." />
+  <title>Hóa học 8 — Học kỳ 2 | Đề thi trắc nghiệm tương tác</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%97%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">⚗️</span>
+        <div class="brand-text">
+          <div class="brand-title">Hóa học 8 — Học Kỳ 2</div>
+          <div class="brand-sub">Đề thi trắc nghiệm tương tác · CT cũ + KHTN 8 (CT mới)</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge">⚗️ Chemistry · Grade 8</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================= HOME ========================= -->
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <h1>Chọn đề thi để bắt đầu</h1>
+        <p class="lead">
+          3 đề thi trắc nghiệm Hóa học lớp 8 học kỳ 2 — tổng hợp nội dung của
+          chương trình cũ (SGK Hóa 8) và phần Hóa trong chương trình mới
+          (KHTN 8 — GDPT 2018). Mỗi đề có 20 câu, làm trong khoảng 25 phút,
+          có phản hồi và lời giải ngay sau mỗi câu.
+        </p>
+        <div class="hint-bar">
+          <span class="hint-icon">💡</span>
+          <span>Mẹo: <strong>di chuột</strong> (hoặc <strong>chạm</strong> trên điện thoại) lên các <span class="term-demo">thuật ngữ hóa học</span> để xem nghĩa tiếng Anh.</span>
+        </div>
+      </div>
+
+      <div id="exam-grid" class="exam-grid"><!-- cards injected by JS --></div>
+
+      <section class="howto">
+        <h2>Cách dùng</h2>
+        <ol class="howto-list">
+          <li>Chọn một đề thi ở phía trên.</li>
+          <li>Trả lời từng câu — bạn nhận được phản hồi đúng/sai và lời giải ngay sau khi chọn.</li>
+          <li>Cuối bài, xem lại tổng điểm, thời gian làm và biểu đồ tỉ lệ đúng.</li>
+          <li>Bất kỳ thuật ngữ nào trong câu hỏi/lời giải có gạch chấm bên dưới đều có nghĩa tiếng Anh — di chuột (PC) hoặc chạm (mobile) để xem.</li>
+        </ol>
+      </section>
+
+      <section class="syllabus">
+        <h2>Nội dung 3 đề</h2>
+        <div class="syllabus-grid">
+          <div class="syllabus-card">
+            <div class="syllabus-tag">Đề 1</div>
+            <div class="syllabus-title">Phản ứng hóa học · Oxygen &amp; Không khí</div>
+            <div class="syllabus-body">
+              Hiện tượng hóa học · Định luật bảo toàn khối lượng · Cân bằng phương trình
+              · Tính chất của oxygen · Sự cháy &amp; oxi hóa chậm · Điều chế O₂ · Oxide.
+            </div>
+          </div>
+          <div class="syllabus-card">
+            <div class="syllabus-tag">Đề 2</div>
+            <div class="syllabus-title">Acid · Base · Muối · Hydrogen &amp; Nước</div>
+            <div class="syllabus-body">
+              Định nghĩa acid – base – muối · pH &amp; chỉ thị màu · Tính chất hydrogen
+              · Phản ứng của nước với kim loại / oxide · Phản ứng trao đổi.
+            </div>
+          </div>
+          <div class="syllabus-card">
+            <div class="syllabus-tag">Đề 3</div>
+            <div class="syllabus-title">Dung dịch · Nồng độ · Phân bón hóa học</div>
+            <div class="syllabus-body">
+              Dung dịch · Độ tan · Nồng độ phần trăm (C%) · Nồng độ mol (CM)
+              · Pha loãng dung dịch · Phân đạm – lân – kali · Bón phân hợp lý.
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ========================= EXAM ========================= -->
+    <section id="screen-exam" class="screen">
+      <div class="exam-header">
+        <button id="btn-back" class="btn btn-ghost" type="button">
+          <span aria-hidden="true">←</span>
+          <span>Trang chủ</span>
+        </button>
+        <div class="exam-meta">
+          <div id="exam-title" class="exam-title">—</div>
+          <div id="exam-topics" class="exam-topics">—</div>
+        </div>
+        <div class="exam-stats">
+          <div class="stat">Tiến độ: <strong id="exam-progress">0/0</strong></div>
+          <div class="stat">Điểm: <strong id="exam-score">0</strong></div>
+          <div class="stat">Thời gian: <strong id="exam-time">00:00</strong></div>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div id="questions" class="questions"><!-- questions injected by JS --></div>
+
+      <div class="exam-footer">
+        <button id="btn-finish" class="btn btn-primary" type="button">Nộp bài &amp; xem kết quả</button>
+      </div>
+    </section>
+
+    <!-- ========================= RESULT ========================= -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <h2>Kết quả của bạn</h2>
+        <div id="result-title" class="result-subtitle">—</div>
+
+        <div class="result-circle-wrap">
+          <svg class="result-circle" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="rc-bg" cx="60" cy="60" r="52"></circle>
+            <circle id="rc-fg" class="rc-fg" cx="60" cy="60" r="52"
+                    stroke-dasharray="326.7" stroke-dashoffset="326.7"></circle>
+          </svg>
+          <div class="result-circle-text">
+            <div id="result-percent" class="result-percent">0%</div>
+            <div id="result-fraction" class="result-fraction">0 / 0</div>
+          </div>
+        </div>
+
+        <div id="result-feedback" class="result-feedback">—</div>
+
+        <div class="result-stats-grid">
+          <div class="stat-block">
+            <div class="stat-num" id="stat-correct">0</div>
+            <div class="stat-label">Đúng</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num" id="stat-wrong">0</div>
+            <div class="stat-label">Sai</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num" id="stat-skipped">0</div>
+            <div class="stat-label">Bỏ qua</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num" id="stat-time">00:00</div>
+            <div class="stat-label">Thời gian</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-retry" class="btn btn-primary" type="button">Làm lại đề này</button>
+          <button id="btn-review" class="btn btn-secondary" type="button">Xem lại các câu</button>
+          <button id="btn-home" class="btn btn-ghost" type="button">Về trang chủ</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Tooltip element used for hover/tap term translation -->
+  <div id="term-tooltip" class="term-tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Hóa học lớp 8 · Học kỳ 2 · Tổng hợp CT cũ &amp; CT mới (KHTN 8 — GDPT 2018).</span>
+      <span class="footer-sep">·</span>
+      <span>Câu hỏi mang tính tham khảo, không thay thế đề thi chính thức của trường.</span>
+    </div>
+  </footer>
+
+  <script src="glossary.js"></script>
+  <script src="exams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+/* =========================================================================
+ * exams.js — Hóa học 8 HK2 (mix: chương trình mới KHTN 8 + chương trình cũ).
+ * 3 đề × 20 câu = 60 câu trắc nghiệm. Tất cả tiếng Việt; thuật ngữ hóa học
+ * sẽ được tự động gắn tooltip tiếng Anh khi render (xem glossary.js).
+ * ========================================================================= */
+
+window.EXAMS = [
+
+/* =========================== ĐỀ 1 =========================== */
+{
+  id: "chem-1",
+  title: "Đề 1 — Phản ứng hóa học · Oxygen & Không khí",
+  topics: "Phản ứng hóa học · Định luật bảo toàn khối lượng · Phương trình hóa học · Oxygen · Sự cháy · Không khí · Oxide",
+  duration: 25,
+  questions: [
+    { q: "Hiện tượng nào sau đây là hiện tượng hóa học?",
+      options: [ "Đường tan trong nước", "Nước sôi bay hơi",
+                 "Sắt bị gỉ trong không khí ẩm", "Đá vỡ thành mảnh nhỏ" ],
+      correct: 2,
+      explanation: "Sắt bị gỉ là phản ứng giữa sắt với oxygen và hơi nước tạo ra Fe₂O₃·xH₂O — chất mới sinh ra → hiện tượng hóa học. Ba hiện tượng còn lại chỉ thay đổi trạng thái/hình dạng (vật lý)." },
+
+    { q: "Dấu hiệu nào sau đây cho biết có phản ứng hóa học xảy ra?",
+      options: [ "Có chất kết tủa, chất khí thoát ra hoặc thay đổi màu sắc, tỏa nhiệt",
+                 "Chất nóng chảy", "Chất bay hơi", "Chất tan" ],
+      correct: 0,
+      explanation: "Phản ứng hóa học thường có dấu hiệu: tạo kết tủa, sủi bọt khí, đổi màu, tỏa/thu nhiệt, phát sáng… Các hiện tượng nóng chảy, bay hơi, hòa tan thuần túy là hiện tượng vật lý." },
+
+    { q: "Phát biểu đúng về định luật bảo toàn khối lượng:",
+      options: [ "Tổng khối lượng các chất phản ứng giảm đi sau phản ứng",
+                 "Tổng khối lượng các chất sản phẩm bằng tổng khối lượng các chất phản ứng",
+                 "Khối lượng chỉ thay đổi khi có chất khí",
+                 "Khối lượng tăng lên do tỏa nhiệt" ],
+      correct: 1,
+      explanation: "Định luật bảo toàn khối lượng (Lavoisier): trong một phản ứng hóa học, tổng khối lượng các chất sản phẩm bằng tổng khối lượng các chất phản ứng." },
+
+    { q: "Cho phương trình: A + B → C + D. Nếu mₐ = 8 g, m_B = 12 g, m_C = 5 g thì m_D bằng:",
+      options: [ "5 g", "10 g", "15 g", "20 g" ],
+      correct: 2,
+      explanation: "Theo định luật bảo toàn khối lượng: mₐ + m_B = m_C + m_D → 8 + 12 = 5 + m_D → m_D = 15 g." },
+
+    { q: "Cân bằng phương trình: P + O₂ → P₂O₅. Hệ số thích hợp lần lượt là:",
+      options: [ "1, 1, 1", "4, 5, 2", "2, 5, 2", "4, 3, 2" ],
+      correct: 1,
+      explanation: "4P + 5O₂ → 2P₂O₅. Kiểm tra: P (4 = 2·2 = 4 ✓), O (5·2 = 10 = 2·5 = 10 ✓)." },
+
+    { q: "Tính chất vật lý nào sau đây KHÔNG phải của oxygen?",
+      options: [ "Là chất khí không màu, không mùi",
+                 "Ít tan trong nước",
+                 "Nặng hơn không khí",
+                 "Có màu vàng lục đặc trưng" ],
+      correct: 3,
+      explanation: "Oxygen không màu, không mùi, hơi nặng hơn không khí (M = 32), ít tan trong nước. Khí có màu vàng lục là khí chlorine (Cl₂)." },
+
+    { q: "Khi đốt sulfur (lưu huỳnh) trong oxygen, sản phẩm là:",
+      options: [ "SO₂", "SO₃", "H₂S", "S₂O" ],
+      correct: 0,
+      explanation: "S + O₂ →(t°) SO₂ (sulfur dioxide, có mùi hắc, gây ô nhiễm không khí)." },
+
+    { q: "Khi đốt phosphorus đỏ trong oxygen dư, sản phẩm là khói trắng:",
+      options: [ "P₂O₃", "P₂O₅", "PO₂", "PH₃" ],
+      correct: 1,
+      explanation: "4P + 5O₂ →(t°) 2P₂O₅ (diphosphorus pentoxide, khói trắng dày đặc)." },
+
+    { q: "Sự oxi hóa chậm khác sự cháy ở điểm nào?",
+      options: [ "Cũng tỏa nhiệt nhưng không phát sáng và xảy ra chậm",
+                 "Tỏa nhiệt rất mạnh và phát sáng",
+                 "Không tỏa nhiệt",
+                 "Không cần oxygen" ],
+      correct: 0,
+      explanation: "Sự oxi hóa chậm (ví dụ sắt gỉ, sự hô hấp) cũng là phản ứng với oxygen có tỏa nhiệt nhưng không phát sáng và diễn ra rất chậm." },
+
+    { q: "Trong phòng thí nghiệm, oxygen thường được điều chế bằng cách:",
+      options: [ "Nung KMnO₄ hoặc KClO₃ (có MnO₂ xúc tác)",
+                 "Cho HCl tác dụng với Zn",
+                 "Đun nóng đường",
+                 "Cho NaCl tác dụng với nước" ],
+      correct: 0,
+      explanation: "PTN: 2KMnO₄ →(t°) K₂MnO₄ + MnO₂ + O₂ ; hoặc 2KClO₃ →(MnO₂, t°) 2KCl + 3O₂. Trong công nghiệp, O₂ được sản xuất từ chưng cất phân đoạn không khí lỏng." },
+
+    { q: "Thành phần thể tích của không khí xấp xỉ:",
+      options: [ "78% N₂, 21% O₂, 1% các khí khác",
+                 "50% N₂, 50% O₂",
+                 "21% N₂, 78% O₂",
+                 "100% O₂" ],
+      correct: 0,
+      explanation: "Không khí ≈ 78% N₂, 21% O₂, 1% còn lại là CO₂, hơi nước, khí hiếm…" },
+
+    { q: "Phản ứng phân hủy là phản ứng:",
+      options: [ "Từ một chất ban đầu tạo ra hai hay nhiều chất mới",
+                 "Từ nhiều chất ban đầu tạo ra một chất duy nhất",
+                 "Hai nguyên tố trao đổi vị trí",
+                 "Không có chất mới sinh ra" ],
+      correct: 0,
+      explanation: "Phản ứng phân hủy: A → B + C + … (ví dụ KMnO₄ → K₂MnO₄ + MnO₂ + O₂). Ngược với phản ứng hóa hợp." },
+
+    { q: "Oxide là hợp chất gồm:",
+      options: [ "Hai nguyên tố, trong đó có một nguyên tố là oxygen",
+                 "Hai nguyên tố là kim loại",
+                 "Một nguyên tố",
+                 "Ba nguyên tố trở lên" ],
+      correct: 0,
+      explanation: "Oxide là hợp chất của 2 nguyên tố, trong đó có oxygen (ví dụ Fe₂O₃, CO₂, SO₂)." },
+
+    { q: "Cặp chất nào sau đây gồm một oxide acid và một oxide base?",
+      options: [ "Na₂O và CaO", "CO₂ và SO₂", "SO₃ và CaO", "K₂O và Fe₂O₃" ],
+      correct: 2,
+      explanation: "SO₃ là oxide acid (tương ứng với H₂SO₄). CaO là oxide base (tương ứng với Ca(OH)₂)." },
+
+    { q: "Khối lượng mol (g/mol) của H₂SO₄ là:",
+      options: [ "97", "98", "100", "102" ],
+      correct: 1,
+      explanation: "M(H₂SO₄) = 2·1 + 32 + 4·16 = 2 + 32 + 64 = 98 g/mol." },
+
+    { q: "Đốt cháy hoàn toàn 3,2 g khí methane (CH₄) trong oxygen. Số mol O₂ cần dùng là:",
+      options: [ "0,1 mol", "0,2 mol", "0,4 mol", "0,8 mol" ],
+      correct: 2,
+      explanation: "n(CH₄) = 3,2/16 = 0,2 mol. PTHH: CH₄ + 2O₂ → CO₂ + 2H₂O → n(O₂) = 2·0,2 = 0,4 mol." },
+
+    { q: "Chất nào sau đây làm tăng tốc độ phản ứng nhưng không bị tiêu hao sau phản ứng?",
+      options: [ "Chất phản ứng", "Chất xúc tác", "Sản phẩm", "Dung môi" ],
+      correct: 1,
+      explanation: "Chất xúc tác làm tăng tốc độ phản ứng và được phục hồi sau phản ứng (ví dụ MnO₂ trong phản ứng phân hủy KClO₃)." },
+
+    { q: "Để dập tắt đám cháy do xăng dầu, người ta KHÔNG nên:",
+      options: [ "Dùng cát hoặc bình bột",
+                 "Dùng bình CO₂",
+                 "Dùng nước (vì xăng nhẹ hơn nước, nổi lên gây cháy lan)",
+                 "Dùng vải dày trùm kín" ],
+      correct: 2,
+      explanation: "Xăng nhẹ hơn nước nên khi đổ nước vào, xăng cháy nổi lên và lan rộng. Phải dùng cát, bột hoặc CO₂ để cách ly oxygen." },
+
+    { q: "Nguyên tắc duy trì sự cháy là:",
+      options: [ "Cung cấp đủ oxygen và không hạ nhiệt độ dưới nhiệt độ cháy",
+                 "Cách ly oxygen",
+                 "Hạ nhiệt độ thật thấp",
+                 "Tăng độ ẩm" ],
+      correct: 0,
+      explanation: "Để duy trì sự cháy: phải có chất cháy + đủ oxygen + nhiệt độ ≥ nhiệt độ cháy. Để dập tắt: làm ngược lại (cách ly O₂ hoặc hạ nhiệt độ)." },
+
+    { q: "Khi làm thí nghiệm với chất dễ cháy, an toàn nhất là:",
+      options: [ "Đặt chất dễ cháy gần ngọn lửa cho tiện",
+                 "Để hóa chất gần thiết bị điện",
+                 "Để xa nguồn nhiệt, tủ hốt thông khí, đeo kính bảo hộ",
+                 "Ngửi trực tiếp hóa chất để biết mùi" ],
+      correct: 2,
+      explanation: "An toàn PTN: kính bảo hộ, áo khoác, tủ hốt; tránh xa nguồn nhiệt; không nếm/ngửi trực tiếp hóa chất; rửa tay sau khi làm." }
+  ]
+},
+
+/* =========================== ĐỀ 2 =========================== */
+{
+  id: "chem-2",
+  title: "Đề 2 — Acid · Base · Muối · Hydrogen & Nước",
+  topics: "Acid – Base – Muối · pH · Chỉ thị màu · Hydrogen · Tính khử · Nước · Phản ứng trao đổi",
+  duration: 25,
+  questions: [
+    { q: "Acid là hợp chất mà phân tử chứa:",
+      options: [ "Một hay nhiều nguyên tử hydrogen liên kết với gốc acid",
+                 "Một nguyên tử oxygen",
+                 "Một ion kim loại",
+                 "Hai gốc base" ],
+      correct: 0,
+      explanation: "Acid: phân tử có 1 hay nhiều H liên kết với gốc acid (ví dụ HCl, H₂SO₄, HNO₃, H₃PO₄)." },
+
+    { q: "Base là hợp chất mà phân tử gồm:",
+      options: [ "Một nguyên tử kim loại liên kết với một hay nhiều nhóm hydroxide (–OH)",
+                 "Một nguyên tử hydrogen",
+                 "Một gốc acid",
+                 "Một oxide acid" ],
+      correct: 0,
+      explanation: "Base: kim loại + nhóm OH (ví dụ NaOH, KOH, Ca(OH)₂, Fe(OH)₃)." },
+
+    { q: "Muối là hợp chất mà phân tử gồm:",
+      options: [ "Một hay nhiều nguyên tử kim loại liên kết với một hay nhiều gốc acid",
+                 "Hai nguyên tử oxygen",
+                 "Một acid mạnh",
+                 "Một base mạnh" ],
+      correct: 0,
+      explanation: "Muối: kim loại + gốc acid (ví dụ NaCl, K₂SO₄, CaCO₃, Cu(NO₃)₂)." },
+
+    { q: "Quỳ tím chuyển sang màu đỏ khi gặp:",
+      options: [ "Dung dịch base",
+                 "Dung dịch acid",
+                 "Dung dịch muối trung tính",
+                 "Nước cất" ],
+      correct: 1,
+      explanation: "Acid → quỳ tím hóa đỏ. Base → quỳ tím hóa xanh. Muối trung tính, nước cất → không đổi màu." },
+
+    { q: "Phenolphtalein không màu chuyển sang màu hồng khi gặp:",
+      options: [ "Dung dịch acid",
+                 "Dung dịch base",
+                 "Nước cất",
+                 "Dung dịch muối ăn" ],
+      correct: 1,
+      explanation: "Phenolphtalein hóa hồng trong môi trường base (pH ≥ 8,3) và không màu trong acid/trung tính." },
+
+    { q: "Dung dịch có pH = 3 là môi trường:",
+      options: [ "Trung tính", "Acid", "Base", "Không xác định" ],
+      correct: 1,
+      explanation: "pH < 7: acid; pH = 7: trung tính; pH > 7: base. pH = 3 → môi trường acid." },
+
+    { q: "Phát biểu đúng về tính chất vật lý của hydrogen:",
+      options: [ "Khí không màu, không mùi, nhẹ nhất trong các khí",
+                 "Khí có màu lục, mùi hắc",
+                 "Nặng hơn không khí",
+                 "Chất rắn ở điều kiện thường" ],
+      correct: 0,
+      explanation: "Hydrogen: chất khí không màu, không mùi, không vị, ít tan trong nước, nhẹ nhất (M = 2)." },
+
+    { q: "Khi đốt khí hydrogen trong oxygen, sản phẩm là:",
+      options: [ "Hơi nước (H₂O)", "Khí oxygen", "Carbon dioxide", "Sulfur dioxide" ],
+      correct: 0,
+      explanation: "2H₂ + O₂ →(t°) 2H₂O (phản ứng tỏa nhiệt mạnh)." },
+
+    { q: "Hydrogen có tính khử thể hiện qua phản ứng:",
+      options: [ "H₂ + CuO →(t°) Cu + H₂O",
+                 "2Na + 2H₂O → 2NaOH + H₂",
+                 "Zn + 2HCl → ZnCl₂ + H₂",
+                 "H₂ + Cl₂ → 2HCl" ],
+      correct: 0,
+      explanation: "Phản ứng H₂ + CuO → Cu + H₂O: H₂ khử CuO thành Cu (Cu²⁺ → Cu⁰), thể hiện tính khử của hydrogen." },
+
+    { q: "Trong phòng thí nghiệm, hydrogen thường được điều chế bằng cách:",
+      options: [ "Cho kim loại Zn (hoặc Fe, Mg, Al) tác dụng với HCl hoặc H₂SO₄ loãng",
+                 "Đốt sulfur trong không khí",
+                 "Phân hủy KMnO₄",
+                 "Cho NaCl tác dụng với nước" ],
+      correct: 0,
+      explanation: "PTN: Zn + 2HCl → ZnCl₂ + H₂↑. Trong công nghiệp: điện phân nước, hoặc tách từ khí thiên nhiên." },
+
+    { q: "Thành phần khối lượng của H và O trong nước theo tỉ lệ:",
+      options: [ "1 : 1", "1 : 8", "8 : 1", "1 : 16" ],
+      correct: 1,
+      explanation: "Trong H₂O, m_H : m_O = 2·1 : 16 = 2 : 16 = 1 : 8." },
+
+    { q: "Kim loại nào sau đây phản ứng với nước ở nhiệt độ thường?",
+      options: [ "Cu", "Fe", "Na", "Au" ],
+      correct: 2,
+      explanation: "2Na + 2H₂O → 2NaOH + H₂↑ (rất mạnh). Các kim loại Cu, Fe, Au không phản ứng với nước ở nhiệt độ thường." },
+
+    { q: "Khi cho CaO vào nước, hiện tượng quan sát được là:",
+      options: [ "Không có hiện tượng",
+                 "Tỏa nhiệt mạnh, tạo dung dịch Ca(OH)₂ làm quỳ tím hóa xanh",
+                 "Khí thoát ra",
+                 "Dung dịch hóa đỏ" ],
+      correct: 1,
+      explanation: "CaO + H₂O → Ca(OH)₂ (vôi tôi); phản ứng tỏa nhiệt mạnh. Ca(OH)₂ là base, làm quỳ tím hóa xanh." },
+
+    { q: "Khi cho khí SO₂ vào nước, sản phẩm tạo thành làm quỳ tím hóa đỏ vì:",
+      options: [ "Tạo ra acid sulfurous (H₂SO₃)",
+                 "Tạo ra muối",
+                 "Tạo ra khí O₂",
+                 "Không có phản ứng" ],
+      correct: 0,
+      explanation: "SO₂ + H₂O ⇌ H₂SO₃. Acid này làm quỳ tím hóa đỏ. Đây là một oxide acid điển hình." },
+
+    { q: "Phản ứng giữa Zn và HCl thuộc loại phản ứng:",
+      options: [ "Hóa hợp", "Phân hủy", "Thế (substitution)", "Trao đổi" ],
+      correct: 2,
+      explanation: "Zn + 2HCl → ZnCl₂ + H₂. Zn 'thay thế' H trong HCl → phản ứng thế." },
+
+    { q: "Phản ứng giữa NaOH và HCl thuộc loại phản ứng trung hòa, sản phẩm là:",
+      options: [ "Muối ăn (NaCl) và nước",
+                 "Khí H₂",
+                 "Khí O₂",
+                 "Một base mới" ],
+      correct: 0,
+      explanation: "NaOH + HCl → NaCl + H₂O (phản ứng trung hòa: acid + base → muối + nước)." },
+
+    { q: "Cặp chất nào sau đây có phản ứng tạo kết tủa khi trộn lẫn?",
+      options: [ "NaCl và KNO₃",
+                 "AgNO₃ và NaCl (tạo AgCl trắng)",
+                 "NaCl và H₂O",
+                 "KCl và NaNO₃" ],
+      correct: 1,
+      explanation: "AgNO₃ + NaCl → AgCl↓ (trắng) + NaNO₃. Đây là phản ứng trao đổi tạo kết tủa." },
+
+    { q: "Cân bằng phương trình: Al + H₂SO₄ → Al₂(SO₄)₃ + H₂. Hệ số đúng là:",
+      options: [ "1, 3, 1, 3",
+                 "2, 3, 1, 3",
+                 "2, 6, 1, 3",
+                 "1, 1, 1, 1" ],
+      correct: 1,
+      explanation: "2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂. Kiểm tra Al (2=2), S (3=3), H (6=6), O (12=12) ✓." },
+
+    { q: "Cho 5,6 g Fe phản ứng vừa đủ với HCl. Thể tích H₂ thoát ra (đktc) là:",
+      options: [ "1,12 L", "2,24 L", "3,36 L", "4,48 L" ],
+      correct: 1,
+      explanation: "n(Fe) = 5,6/56 = 0,1 mol. Fe + 2HCl → FeCl₂ + H₂ → n(H₂) = 0,1 mol → V = 0,1·22,4 = 2,24 L." },
+
+    { q: "Khi mở chai nước có gas thấy bọt khí thoát ra. Khí đó là:",
+      options: [ "O₂", "N₂", "CO₂", "H₂" ],
+      correct: 2,
+      explanation: "Nước có gas chứa CO₂ tan dưới áp suất cao; khi mở nắp, áp suất giảm → CO₂ thoát ra dưới dạng bọt." }
+  ]
+},
+
+/* =========================== ĐỀ 3 =========================== */
+{
+  id: "chem-3",
+  title: "Đề 3 — Dung dịch · Nồng độ · Phân bón hóa học",
+  topics: "Dung dịch · Độ tan · Nồng độ phần trăm (C%) · Nồng độ mol (CM) · Pha loãng · Phân bón đạm – lân – kali",
+  duration: 25,
+  questions: [
+    { q: "Dung dịch là gì?",
+      options: [ "Là hỗn hợp đồng nhất của chất tan và dung môi",
+                 "Là hỗn hợp không đồng nhất",
+                 "Là một chất nguyên chất",
+                 "Là chất rắn" ],
+      correct: 0,
+      explanation: "Dung dịch là hỗn hợp đồng nhất gồm chất tan và dung môi (thường là nước). Ví dụ: nước muối là dung dịch của NaCl trong nước." },
+
+    { q: "Trong dung dịch nước muối, dung môi là:",
+      options: [ "Muối ăn", "Nước", "Đường", "Cát" ],
+      correct: 1,
+      explanation: "Trong nước muối: chất tan = NaCl, dung môi = H₂O." },
+
+    { q: "Dung dịch bão hòa là dung dịch:",
+      options: [ "Có thể hòa tan thêm chất tan ở nhiệt độ đó",
+                 "Không thể hòa tan thêm chất tan ở nhiệt độ đó",
+                 "Không chứa chất tan",
+                 "Không có dung môi" ],
+      correct: 1,
+      explanation: "Dung dịch bão hòa là dung dịch đã chứa lượng chất tan tối đa ở nhiệt độ và áp suất xác định." },
+
+    { q: "Khi tăng nhiệt độ, độ tan của hầu hết chất rắn trong nước:",
+      options: [ "Giảm", "Tăng", "Không đổi", "Bằng 0" ],
+      correct: 1,
+      explanation: "Đa số chất rắn (NaCl, KNO₃, đường…) tan tốt hơn khi nhiệt độ tăng. Ngược lại, độ tan của chất khí trong nước giảm khi nhiệt độ tăng." },
+
+    { q: "Công thức tính nồng độ phần trăm C% là:",
+      options: [ "C% = (m_chất tan / m_dung môi) · 100%",
+                 "C% = (m_chất tan / m_dung dịch) · 100%",
+                 "C% = m_dung dịch / m_chất tan",
+                 "C% = m_chất tan + m_dung dịch" ],
+      correct: 1,
+      explanation: "C% = (m_chất tan / m_dung dịch) · 100%, với m_dd = m_chất tan + m_dung môi." },
+
+    { q: "Hòa tan 20 g muối vào 80 g nước. Nồng độ phần trăm của dung dịch là:",
+      options: [ "20%", "25%", "16%", "10%" ],
+      correct: 0,
+      explanation: "m_dd = 20 + 80 = 100 g → C% = (20/100)·100% = 20%." },
+
+    { q: "Hòa tan 5 g NaCl vào 95 g nước. C% của dung dịch là:",
+      options: [ "5%", "10%", "5,3%", "95%" ],
+      correct: 0,
+      explanation: "m_dd = 5 + 95 = 100 g → C% = (5/100)·100% = 5%." },
+
+    { q: "Công thức tính nồng độ mol (CM) là:",
+      options: [ "CM = n / V (V tính bằng lít)",
+                 "CM = n · V",
+                 "CM = m / V",
+                 "CM = m_chất tan / m_dd" ],
+      correct: 0,
+      explanation: "CM (mol/L) = số mol chất tan / thể tích dung dịch (đơn vị lít)." },
+
+    { q: "Hòa tan 0,5 mol NaOH vào nước để được 250 mL dung dịch. CM là:",
+      options: [ "0,5 M", "1 M", "2 M", "5 M" ],
+      correct: 2,
+      explanation: "V = 250 mL = 0,25 L → CM = 0,5 / 0,25 = 2 mol/L (2 M)." },
+
+    { q: "Hòa tan 4 g NaOH vào nước được 100 mL dung dịch. CM của dung dịch là (M_NaOH = 40):",
+      options: [ "0,1 M", "0,4 M", "1 M", "4 M" ],
+      correct: 2,
+      explanation: "n = 4/40 = 0,1 mol; V = 0,1 L → CM = 0,1/0,1 = 1 mol/L." },
+
+    { q: "Để pha loãng dung dịch có nồng độ cao về nồng độ thấp hơn, ta:",
+      options: [ "Thêm dung môi (nước)",
+                 "Thêm chất tan",
+                 "Đun bay hơi",
+                 "Thêm muối" ],
+      correct: 0,
+      explanation: "Pha loãng = giảm nồng độ bằng cách thêm dung môi. Công thức: C₁V₁ = C₂V₂ (số mol chất tan không đổi)." },
+
+    { q: "Pha 50 mL dung dịch HCl 2 M với nước thành 200 mL dung dịch. Nồng độ HCl mới là:",
+      options: [ "0,5 M", "0,8 M", "1 M", "2 M" ],
+      correct: 0,
+      explanation: "C₁V₁ = C₂V₂ → 2·50 = C₂·200 → C₂ = 100/200 = 0,5 M." },
+
+    { q: "Khi pha loãng acid sulfuric đặc, để đảm bảo an toàn ta phải:",
+      options: [ "Đổ nước vào acid",
+                 "Đổ acid từ từ vào nước, vừa đổ vừa khuấy đều",
+                 "Đổ cả hai cùng lúc",
+                 "Pha trong tủ lạnh" ],
+      correct: 1,
+      explanation: "QUY TẮC AN TOÀN: rót acid đặc vào nước, không làm ngược lại. Pha ngược (đổ nước vào acid) sẽ làm acid bắn ra do nhiệt tỏa rất mạnh — nguy hiểm." },
+
+    { q: "Phân đạm cung cấp nguyên tố nào cho cây?",
+      options: [ "Nitrogen (N)", "Phosphorus (P)", "Potassium (K)", "Calcium (Ca)" ],
+      correct: 0,
+      explanation: "Phân đạm cung cấp N, giúp cây phát triển thân lá. Ví dụ: urea CO(NH₂)₂, NH₄NO₃, (NH₄)₂SO₄." },
+
+    { q: "Phân lân cung cấp nguyên tố nào cho cây?",
+      options: [ "N", "P", "K", "Mg" ],
+      correct: 1,
+      explanation: "Phân lân cung cấp phosphorus (P), giúp bộ rễ phát triển và cây ra hoa, kết quả. Ví dụ: superphosphate Ca(H₂PO₄)₂, apatite." },
+
+    { q: "Phân kali cung cấp nguyên tố nào cho cây?",
+      options: [ "Na", "K", "Ca", "Fe" ],
+      correct: 1,
+      explanation: "Phân kali cung cấp potassium (K), tăng sức chống bệnh, tăng phẩm chất nông sản. Ví dụ: KCl, K₂SO₄." },
+
+    { q: "Tỉ lệ phần trăm khối lượng N trong urea CO(NH₂)₂ là (M = 60):",
+      options: [ "23,3%", "35%", "46,7%", "60%" ],
+      correct: 2,
+      explanation: "Urea: 1 phân tử có 2 N → m_N = 2·14 = 28. %N = 28/60·100% ≈ 46,7%. Đây là phân đạm có hàm lượng N cao nhất." },
+
+    { q: "Tỉ lệ phần trăm khối lượng N trong NH₄NO₃ là (M = 80):",
+      options: [ "17,5%", "35%", "50%", "70%" ],
+      correct: 1,
+      explanation: "NH₄NO₃: 2 nguyên tử N → m_N = 28. %N = 28/80·100% = 35%." },
+
+    { q: "Việc lạm dụng phân bón hóa học có thể gây hậu quả nào?",
+      options: [ "Tăng độ phì của đất mãi mãi",
+                 "Ô nhiễm đất, nước, làm chai cứng đất, dư lượng độc trong nông sản",
+                 "Cây phát triển hoàn hảo",
+                 "Không có hậu quả gì" ],
+      correct: 1,
+      explanation: "Lạm dụng phân bón → tích tụ NO₃⁻, kim loại nặng trong đất/nước, gây phú dưỡng nguồn nước, chai cứng đất, dư lượng độc trong rau quả." },
+
+    { q: "Để bón phân hợp lý và bền vững, người nông dân nên:",
+      options: [ "Bón thật nhiều cho chắc",
+                 "Bón đúng loại, đúng liều, đúng lúc; kết hợp phân hữu cơ",
+                 "Chỉ bón một loại phân duy nhất",
+                 "Không bón gì cả" ],
+      correct: 1,
+      explanation: "Nguyên tắc 4 đúng: đúng loại, đúng liều, đúng lúc, đúng cách. Kết hợp phân hữu cơ để duy trì hệ vi sinh vật và độ phì lâu dài." }
+  ]
+}
+
+];
